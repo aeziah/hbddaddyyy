@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ♡</title>
+<style>
+:root{--pink:#ff75a8;--rose:#e94f89;--pale:#fff0f6;--deep:#9d315e;--cream:#fffafc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#71364f;background:linear-gradient(135deg,#ffe4ef,#fff7fa 48%,#ffd7e7);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-50px;opacity:.65;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:70px 20px;display:flex;align-items:center;justify-content:center}
+.panel{width:min(760px,100%);background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:clamp(25px,6vw,54px);box-shadow:0 18px 55px #b84c7620;text-align:center;backdrop-filter:blur(8px)}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#d65c8e}
+h1,h2{color:#c8447b;margin:12px 0}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.03}
+h2{font-size:clamp(2rem,6vw,3rem)}
+p{font-size:1.08rem;line-height:1.85}
+.small{font:13px Arial,sans-serif;color:#a65b79}
+.primary,.secondary{border:0;border-radius:999px;padding:14px 24px;margin:8px;background:linear-gradient(110deg,#ff83b2,#e85b91);color:white;box-shadow:0 8px 20px #e85b9140;transition:.25s}
+.primary:hover,.secondary:hover{transform:translateY(-3px) scale(1.03)}
+.secondary{background:#fff;color:#c8447b;border:1px solid #f3b5cd}
+.hero-heart{font-size:70px;display:inline-block;animation:heartbeat 1.4s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.balloons{font-size:32px;letter-spacing:12px;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(12px) rotate(2deg)}}
+.cake{font-size:92px;filter:drop-shadow(0 8px 7px #d45b8b30);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.candle{display:inline-block;animation:flame .7s infinite alternate}
+@keyframes flame{to{transform:scale(1.12) rotate(4deg);filter:brightness(1.3)}}
+.letter{text-align:left;white-space:normal}
+.letter p{font-size:1.02rem}
+.signature{font-size:1.4rem;color:#c8447b;font-style:italic;text-align:right;margin-top:28px}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:25px}
+.note{background:#fff3f8;border:1px solid #ffd2e2;border-radius:18px;padding:20px;transition:.25s;min-height:130px}
+.note:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 10px 24px #c8447b18}
+.note strong{display:block;color:#c8447b;margin-bottom:8px}
+.hidden-note{display:none;margin:22px auto;padding:20px;border-radius:18px;background:#fff0f6;max-width:520px;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+footer{padding:25px;text-align:center;color:#a65b79;font:12px Arial,sans-serif}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:5;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.divider{color:#e879a4;letter-spacing:8px;margin:24px}
+@media(max-width:480px){section{padding:28px 14px}.panel{border-radius:22px}.letter p{font-size:.98rem}}
+
+#sparkle-layer{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.sparkle{position:absolute;color:#f18ab2;text-shadow:0 0 12px #fff;font-size:17px;animation:twinkle 2.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.35) rotate(45deg)}}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#ff8ab8,#ffd0df,#e65b96);z-index:10}
+.gift-wrap{width:160px;height:145px;margin:24px auto;position:relative;cursor:pointer;animation:bob 2s ease-in-out infinite}
+.gift-box{position:absolute;bottom:0;left:10px;width:140px;height:95px;border-radius:12px;background:linear-gradient(135deg,#ff8ab8,#e94f89);box-shadow:0 14px 25px #d84b8730}
+.gift-box:before{content:'';position:absolute;left:58px;top:0;width:24px;height:100%;background:#ffe2ec}
+.gift-lid{position:absolute;top:35px;left:0;width:160px;height:28px;border-radius:8px;background:#f56d9f;z-index:2;transition:.6s}
+.gift-lid:before,.gift-lid:after{content:'';position:absolute;width:38px;height:25px;border:8px solid #ffe2ec;border-radius:50% 50% 0 50%;top:-26px}
+.gift-lid:before{left:38px;transform:rotate(25deg)}.gift-lid:after{right:38px;transform:scaleX(-1) rotate(25deg)}
+.gift-wrap.open .gift-lid{transform:translateY(-65px) rotate(-12deg)}
+.gift-hint{font:12px Arial,sans-serif;color:#b35b7d;letter-spacing:1px}
+.timeline{position:relative;max-width:550px;margin:28px auto;text-align:left}
+.timeline:before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:#f4b3cc}
+.moment{position:relative;padding:0 0 24px 42px}
+.moment:before{content:'♡';position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#ffe5ef;color:#d34f87;text-align:center;line-height:28px}
+.moment strong{color:#c8447b}
+.love-meter{height:12px;border-radius:20px;background:#ffe1ec;overflow:hidden;margin:18px auto;max-width:390px}
+.love-meter span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#ff8ab8,#e94f89);transition:width 2s ease}
+
+</style>
+</head>
+<body>
+<div id="floaties"></div><div id="sparkle-layer"></div><div class="progress" id="progress"></div>
+<main>
+<section id="home">
+ <div class="panel">
+  <div class="balloons">🎀 🎈 💗 🎈 🎀</div>
+  <div class="hero-heart">♡</div><div class="gift-wrap" id="gift" onclick="openGift()"><div class="gift-lid"></div><div class="gift-box"></div></div><div class="gift-hint" id="giftHint">TAP THE GIFT TO OPEN A LITTLE SURPRISE</div>
+  <div class="kicker">a little something made with love</div>
+  <h1>Happy Birthday,<br>my love!</h1>
+  <p>To the man who became my favorite hello, my safest place, and my sweetest story.</p>
+  <button class="primary" onclick="go('cake')">Open your birthday surprise ✨</button>
+  <p class="small">P.S. Keep clicking. I have more love to give.</p>
+ </div>
+</section>
+<section id="cake">
+ <div class="panel">
+  <div class="kicker">today is all about you</div>
+  <h2>Make a wish, Daddy!</h2>
+  <div class="cake">🎂</div>
+  <p><span class="candle">🕯️</span> One more year of you being wonderfully you. <span class="candle">🕯️</span></p>
+  <p>I hope this year is gentle with you, generous to you, and full of reasons to smile.</p>
+  <button class="primary" onclick="celebrate()">Blow the candles! 🎉</button>
+  <button class="secondary" onclick="go('letter')">Read your letter 💌</button>
+ </div>
+</section>
+<section id="letter">
+ <article class="panel letter">
+  <div class="kicker" style="text-align:center">from my heart to yours</div>
+  <h2 style="text-align:center">A letter for you ♡</h2>
+  <div class="divider" style="text-align:center">✧･ﾟ: *✧･ﾟ:*</div>
+  <p>Happy birthday to the man I've loved since the day I first saw you walking down the hallway, so innocently and genuinely. Who would have thought that one little moment at work would lead me to you—the person who would become such a beautiful part of my life?</p>
+  <p>I want you to know how much I appreciate you: your patience, your kindness, and all the ways you show your love. I see the big things and the little things you do for me. I remember how you'd give me even your last bit of money just to get something I wanted. That kind of thoughtfulness means more to me than I could ever explain. But, love, please remember that you never have to give me everything you have to make me happy. Your time, your effort, your hugs, your presence, and simply having you beside me are already more than enough.</p>
+  <p>Thank you for staying, especially during the moments when I struggle to understand things, when I get stubborn, when I yap too much, or when my feelings are bigger than the words I can find. Thank you for listening to my stories, laughing at my silly jokes, and making me feel that my love is cherished. I hope you know that I notice these things. I never want you to feel that your efforts go unseen.</p>
+  <p>Sometimes I think about how everything began when we met at work. It still amazes me that someone I happened to meet in that place became someone I want beside me for a lifetime. Meeting you doesn't feel like an accident. It feels like fate quietly doing its thing, bringing two people together when they least expected it.</p>
+  <p>I know things haven't always been easy for us. We've had our arguments, misunderstandings, difficult days, and moments when we didn't know how to meet each other halfway. But even through all of that, I'm grateful that we're still here, still learning, and still finding our way back to one another. I hope we never stop choosing each other—not only on the happy days, but on the ordinary days and the difficult ones, too.</p>
+  <p>I want you to stay—not because I expect us to be perfect, but because I want us to keep growing. I want to understand you better, support your dreams, celebrate your wins, comfort you when life feels heavy, and make countless more memories with you. I hope we get to look back one day and smile at how far we've come.</p>
+  <p>For this new chapter of your life, I wish you good health, peace of mind, success, genuine happiness, and all the blessings you've been quietly hoping for. I hope doors open for you, your hard work pays off, and you never forget how capable and deserving you are. I hope you get to experience the kind of happiness that makes your heart feel light. And I hope I get to be right there, cheering for you through every little and big achievement.</p>
+  <p>I'm not always the most creative with words, and maybe this little website isn't perfect, but I made it with my whole heart. If you could hear my thoughts whenever I think of you, you'd probably tell me to stop talking because my heart has so much to say. I could write a hundred more paragraphs and still not explain how grateful I am that you exist.</p>
+  <p>Thank you for living, for being here, and for finding your way into my life. I thank God for letting me meet someone who cherishes my love, my laughter, my stories, and even my silly little jokes. I hope you keep being the person I fell for, while also becoming every version of yourself that you've always dreamed of being.</p>
+  <p>Happy birthday again, Daddy. I love you more than these words can hold. And if I could make one birthday wish for myself, it would be to have many, many more of your birthdays to celebrate—with you, beside you, and still choosing you.</p>
+  <p class="signature">Forever cheering for you,<br>Ziah ♡</p>
+  <div style="text-align:center"><button class="primary" onclick="go('reasons')">One more little surprise →</button></div>
+ </article>
+</section>
+<section id="reasons">
+ <div class="panel">
+  <div class="kicker">just a few of my favorite things</div>
+  <h2>Reasons I adore you 💗</h2>
+  <p>There are a million, but here are a few little reminders.</p>
+  <div class="note-grid">
+   <div class="note"><strong>Your patience</strong>You make room for me, even on my complicated days.</div>
+   <div class="note"><strong>Your heart</strong>The way you care shows in the smallest things.</div>
+   <div class="note"><strong>Your laughter</strong>Even my silly jokes feel funnier when you laugh.</div>
+   <div class="note"><strong>Your presence</strong>Ordinary moments become special when you're there.</div>
+  </div>
+  <button class="secondary" onclick="reveal()">Tap for a secret message 💌</button>
+  <div class="hidden-note" id="secret">If I had to meet you all over again, in another hallway, another place, or another lifetime, I would still hope to find my way to you. ♡</div>
+  <button class="primary" onclick="go('end')">Finish our little story ✨</button>
+ </div>
+</section>
+
+<section id="story">
+ <div class="panel">
+  <div class="kicker">a little look at our story</div><h2>From one hallway to my heart ♡</h2>
+  <p>Some of the best things begin in the most ordinary places.</p>
+  <div class="timeline">
+   <div class="moment"><strong>The first time I saw you</strong><br>A hallway, an ordinary day, and a moment I didn't know I would remember so fondly.</div>
+   <div class="moment"><strong>Our beginning</strong><br>Work brought us into the same place, but somehow life gave me so much more than I expected.</div>
+   <div class="moment"><strong>All the little moments</strong><br>The laughter, the yapping, the silly jokes, the care, and the memories that became ours.</div>
+   <div class="moment"><strong>Every day still ahead</strong><br>More growing, more choosing each other, and more birthdays I hope to celebrate with you.</div>
+  </div>
+  <button class="primary" onclick="go('end')">And our story continues… 💗</button>
+ </div>
+</section>
+<section id="end">
+ <div class="panel">
+  <div class="balloons">🌷 💗 🌷</div>
+  <div class="hero-heart">♥</div>
+  <h2>Here's to more birthdays together.</h2>
+  <p>May life be kind to you, may your dreams find their way to you, and may you always feel loved—especially by me.</p><p class="small">A tiny meter for a love that keeps growing:</p><div class="love-meter"><span id="loveFill"></span></div><p class="small">Still growing, with all the memories we have yet to make. ♡</p>
+  <h1 style="font-size:clamp(2.2rem,7vw,4rem)">I love you, Daddy.</h1>
+  <p class="signature" style="text-align:center">— Ziah, with all my heart ♡</p>
+  <button class="primary" onclick="celebrate()">Send you a sky full of love 💞</button>
+  <p class="small">Made with love, just for you.</p>
+ </div>
+</section>
+</main>
+<footer>♡ a little pink corner of the internet, made for one very special person ♡</footer>
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function openGift(){document.getElementById('gift').classList.add('open');document.getElementById('giftHint').textContent='A LITTLE LOVE, WRAPPED JUST FOR YOU ♡';heartBurst()}
+function heartBurst(){for(let i=0;i<26;i++){setTimeout(()=>{const e=document.createElement('span');e.className='floaty';e.textContent=['💗','♡','💕','✨'][Math.floor(Math.random()*4)];e.style.left=(15+Math.random()*70)+'%';e.style.fontSize=(18+Math.random()*24)+'px';e.style.animationDuration='4s';document.getElementById('floaties').appendChild(e);setTimeout(()=>e.remove(),5000)},i*35)}}
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'});
+window.addEventListener('load',()=>{const layer=document.getElementById('sparkle-layer');for(let i=0;i<24;i++){const s=document.createElement('span');s.className='sparkle';s.textContent='✧';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';layer.appendChild(s)}const fill=document.getElementById('loveFill');if(fill)setTimeout(()=>fill.style.width='100%',700)});
+function floatHeart(){const el=document.createElement('span');el.className='floaty';el.textContent=['♡','💗','💕','✧','🌸'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'%';el.style.fontSize=(14+Math.random()*22)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('floaties').appendChild(el);setTimeout(()=>el.remove(),15000)}
+setInterval(floatHeart,650);
+function celebrate(){heartBurst();for(let i=0;i<95;i++){setTimeout(()=>{const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff75a8','#ffd166','#c9a7ff','#ffb3c7','#ffffff'][Math.floor(Math.random()*5)];c.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4500)},i*12)}}
+function reveal(){const n=document.getElementById('secret');n.style.display='block';n.scrollIntoView({behavior:'smooth',block:'center'});celebrate()}
+</script>
+</body>
+</html>
